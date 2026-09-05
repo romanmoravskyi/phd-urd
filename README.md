@@ -6,8 +6,9 @@ data-provenance-control framework** used by the Apache Flink studies in Roman Mo
 and the tuple/accumulator types that let a Flink pipeline switch between `DETAILED`, `SUMMARY`,
 and `NONE` lineage granularity at runtime, without restarting the job.
 
-Extracted 2026-08-26 from `adaptive-provenance` (the resource-signal, control-signal, and
-graph-storage studies) so that `phd-query-demand-provenance` (the fourth study) can depend on the
+Extracted 2026-08-26 from `phd-adaptive-provenance` (renamed from `adaptive-provenance` on GitHub on
+2026-09-05; the resource-signal, control-signal, and graph-storage studies) so that
+`phd-query-demand-provenance` (the fourth study) can depend on the
 same framework without duplicating or forking it. The Java package path is unchanged:
 `org.romanmoravskyi.phd.provenance`.
 
