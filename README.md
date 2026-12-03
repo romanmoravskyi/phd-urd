@@ -7,6 +7,8 @@ URD (named after the Norn who tends the past in Norse mythology) is a small Java
 - per-level aggregation strategies (`ListAggregateStrategy` keeps the full list of contributing
   tuples, `SummaryAggregateStrategy` keeps only their count, `NoProvenanceAggregateStrategy` keeps
   nothing), all behind the `ProvenanceAggregateStrategy` interface;
+- a level-set package (`org.romanmoravskyi.phd.provenance.level`) that makes the order of detail
+  levels data, so an application can define its own set of levels (see "Custom level sets");
 - the tuple and accumulator types that carry provenance (`UrdTuple`, `UrdData`, `UrdAccumulator`
   and the base tuple interfaces).
 
@@ -32,13 +34,25 @@ cd phd-urd
 mvn install
 ```
 
+To install version 1.0.0 instead (the frozen repositories pin it), check out its tag:
+
+```bash
+git checkout v1.0.0
+mvn install
+git checkout main
+```
+
+Version 1.1.0 only adds types; the 1.0.0 API is unchanged. Both versions can sit in the local
+Maven cache side by side. The jar built from the tag may differ in bytes from one installed
+earlier from `main`.
+
 ## Maven coordinates
 
 ```xml
 <dependency>
     <groupId>org.romanmoravskyi.phd</groupId>
     <artifactId>phd-urd</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
 </dependency>
 ```
 
@@ -95,6 +109,40 @@ public class Example {
         acc.add(r);
         Reading sum = acc.getAggregatedResult();
         System.out.println(sum.getUrdData().getSummaryProvenance()); // SummaryProvenance(tupleCount=1)
+    }
+}
+```
+
+## Custom level sets
+
+`ProvenanceLevel` is closed to three values. An application that needs more levels implements
+`DetailLevel` on its own enum and lists the levels from the most to the least detailed in an
+`OrderedLevelSet`. The set answers rank, lower/higher of two levels, one step up or down, and
+parsing by name. `DefaultLevels.SET` is the set for `ProvenanceLevel` itself
+(`DETAILED > SUMMARY > NONE`). A `LevelTransitionPolicy` can hold the rule that moves a source
+between levels.
+
+```java
+import org.romanmoravskyi.phd.provenance.level.DetailLevel;
+import org.romanmoravskyi.phd.provenance.level.LevelSet;
+import org.romanmoravskyi.phd.provenance.level.OrderedLevelSet;
+
+public class LevelsExample {
+
+    enum FourLevel implements DetailLevel { DETAILED, CONTEXT, SUMMARY, NONE }
+
+    static final LevelSet<FourLevel> SET = OrderedLevelSet.<FourLevel>builder()
+            .level(FourLevel.DETAILED)
+            .level(FourLevel.CONTEXT)
+            .level(FourLevel.SUMMARY)
+            .level(FourLevel.NONE)
+            .build();
+
+    public static void main(String[] args) {
+        System.out.println(SET.rank(FourLevel.NONE));                          // 0
+        System.out.println(SET.lower(FourLevel.DETAILED, FourLevel.SUMMARY));  // SUMMARY
+        System.out.println(SET.stepUp(FourLevel.SUMMARY));                     // CONTEXT
+        System.out.println(SET.parse("context"));                              // CONTEXT
     }
 }
 ```
