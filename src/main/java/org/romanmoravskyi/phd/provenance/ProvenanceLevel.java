@@ -15,7 +15,9 @@
  */
 package org.romanmoravskyi.phd.provenance;
 
-public enum ProvenanceLevel {
+import org.romanmoravskyi.phd.provenance.level.DetailLevel;
+
+public enum ProvenanceLevel implements DetailLevel {
     DETAILED,
     SUMMARY,
     NONE
