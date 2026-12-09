@@ -19,6 +19,24 @@ restarting. The library has no stream-processing engine dependency: it uses only
 It was extracted from the author's research code used in published studies of adaptive
 data-provenance control in Apache Flink jobs. The Java package is `org.romanmoravskyi.phd.provenance`.
 
+## Research context
+
+URD is the shared provenance-control framework of the PhD dissertation by Roman Moravskyi,
+"Methods and tools for data-provenance control in distributed stream-processing software systems"
+(«Методи та засоби керування простежуваністю даних у розподілених програмних системах потокового
+оброблення», Lviv Polytechnic National University, scientific supervisor Ye. V. Levus). The
+dissertation describes the framework in subsection 3.2. The methods below run on it:
+
+- R. Moravskyi, Y. Levus. Development of an Adaptive Data Provenance Control Method for
+  Resource-Aware Real-Time Stream Processing. *Technology Audit and Production Reserves*,
+  vol. 3, no. 2(89), pp. 60–65, 2026. doi:10.15587/2706-5448.2026.362294
+- R. Moravskyi, Y. Levus. Control Signal Selection for Real-Time Provenance-Granularity in
+  Apache Flink. IEEE 20th International Conference on Computer Science and Information
+  Technologies (CSIT 2026), accepted.
+
+This repository holds the framework library only. The controllers, pipelines and experiment
+harnesses of those studies are not part of it.
+
 ## Prerequisites
 
 - JDK 17
@@ -34,7 +52,7 @@ cd phd-urd
 mvn install
 ```
 
-To install version 1.0.0 instead (the frozen repositories pin it), check out its tag:
+To install version 1.0.0 instead (the code of the published studies pins it), check out its tag:
 
 ```bash
 git checkout v1.0.0
