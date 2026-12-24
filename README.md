@@ -74,9 +74,9 @@ mvn install
 git checkout main
 ```
 
-Version 1.1.0 only adds types; the 1.0.0 API is unchanged. Both versions can sit in the local
-Maven cache side by side. The jar built from the tag may differ in bytes from one installed
-earlier from `main`.
+Version 1.1.0 only adds types; the 1.0.0 API is unchanged. Version 1.1.1 has the code of 1.1.0 and
+adds only documentation and `CITATION.cff`. The versions can sit in the local Maven cache side by
+side. The jar built from a tag may differ in bytes from one installed earlier from `main`.
 
 ## Maven coordinates
 
@@ -84,7 +84,7 @@ earlier from `main`.
 <dependency>
     <groupId>org.romanmoravskyi.phd</groupId>
     <artifactId>phd-urd</artifactId>
-    <version>1.1.0</version>
+    <version>1.1.1</version>
 </dependency>
 ```
 
