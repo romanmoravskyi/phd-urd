@@ -1,5 +1,7 @@
 # phd-urd
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25597394.svg)](https://doi.org/10.5281/zenodo.25597394)
+
 URD (named after the Norn who tends the past in Norse mythology) is a small Java library for
 **runtime control of data-provenance granularity** in stream-processing pipelines. It provides:
 
