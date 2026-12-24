@@ -187,6 +187,11 @@ The provenance model (levels, aggregation strategies, lineage graph tuples) foll
 2.0. Source files derived from Ananke carry a note to that effect in their header. See `NOTICE` for
 the attribution required by that license.
 
+## Citation
+
+To cite this software, use [`CITATION.cff`](CITATION.cff). Releases are archived on Zenodo:
+https://doi.org/10.5281/zenodo.25597394
+
 ## License
 
 Apache License 2.0. See `LICENSE` and `NOTICE`.
