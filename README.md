@@ -25,7 +25,7 @@ data-provenance control in Apache Flink jobs. The Java package is `org.romanmora
 
 URD is the shared provenance-control framework of the PhD dissertation by Roman Moravskyi,
 "Methods and tools for data-provenance control in distributed stream-processing software systems"
-(«Методи та засоби керування простежуваністю даних у розподілених програмних системах потокового
+(«Методи та засоби керування відстеженням походження даних у розподілених програмних системах потокового
 оброблення», Lviv Polytechnic National University, scientific supervisor Ye. V. Levus). The
 dissertation describes the framework in subsection 3.2. The Flink jobs of the articles below
 use it:
@@ -33,6 +33,7 @@ use it:
 - R. Moravskyi, Y. Levus. Development of an Adaptive Data Provenance Control Method for
   Resource-Aware Real-Time Stream Processing. *Technology Audit and Production Reserves*,
   vol. 3, no. 2(89), pp. 60–65, 2026. doi:10.15587/2706-5448.2026.362294
+  Journal page: https://journals.uran.ua/tarp/article/view/362294
   Code: https://github.com/romanmoravskyi/phd-tapr-csit-2026-provenance-level-control
   (tag `tapr-2026`)
 - R. Moravskyi, Y. Levus. Control Signal Selection for Real-Time Provenance-Granularity in
@@ -43,10 +44,12 @@ use it:
 - R. Moravskyi, Y. Levus. Improvement of a Data Provenance Storage Method by Staged Reduction of
   Detail in Stored Records. *Information Technology: Computer Science, Software Engineering and
   Cyber Security*, no. 4, pp. 308–315, 2026. doi:10.32782/IT/2026-4-32
+  Journal page: https://journals.politehnica.dp.ua/index.php/it/article/view/1311
   Code and data: https://github.com/romanmoravskyi/phd-ntu-dp-2026-provenance-staged-reduction
 - R. Moravskyi, Y. Levus. Improvement of a Lifecycle Control Method for Provenance Metadata
-  Indices in Stream Processing Software. *Scientific Bulletin of UNFU*, vol. 37, no. 1, 2027,
-  accepted.
+  Indices in Stream Processing Software. *Scientific Bulletin of UNFU*, vol. 36, no. 6,
+  pp. 30–38, 2026. doi:10.36930/40360603
+  Journal page: https://nv.nltu.edu.ua/index.php/journal/article/view/3028
   Code and data: https://github.com/romanmoravskyi/phd-nltu-2027-provenance-index-sealing
 
 This repository holds the framework library only. The controllers, pipelines and experiment
